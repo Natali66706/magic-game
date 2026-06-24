@@ -1,0 +1,118 @@
+<iframe srcdoc="
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Magic Grammar Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            background: rgba(30, 15, 50, 0.9);
+            border: 4px solid #ffd700;
+            border-image: linear-gradient(135deg, #ffd700 0%, #b537f2 50%, #ffd700 100%) 1;
+            box-shadow: 0 0 20px rgba(181, 55, 242, 0.5), inset 0 0 15px rgba(255, 215, 0, 0.2);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            backdrop-filter: blur(8px);
+            box-sizing: border-box;
+        }
+
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: shine 4s infinite linear;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .game-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin: 0;
+        }
+
+        .score-board {
+            font-size: 16px;
+            background: rgba(181, 55, 242, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            display: flex;
+            gap: 15px;
+        }
+
+        .score-correct { color: #4eff13; text-shadow: 0 0 5px rgba(78, 255, 19, 0.5); }
+        .score-wrong { color: #ff3b3b; text-shadow: 0 0 5px rgba(255, 59, 59, 0.5); }
+
+        .sentences-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .sentence-item {
+            font-size: 18px;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .sentence-item:hover {
+            background: rgba(181, 55, 242, 0.05);
+        }
+
+        .select-container {
+            position: relative;
+            display: inline-block;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 6px;
+            background: #2d124d;
+            transition: all 0.3s ease;
+        }
+
+        .select-container:hover {
+            box-shadow: 0 0 12px #b537f2;
+            border-color: #b537f2;
+        }
+
+        .magic-select {
+            background: #4a2080
